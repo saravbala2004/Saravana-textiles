@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saravana Textiles – 50 Years of Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #7B1C2A;
+    --gold: #C9962E;
+    --gold-light: #E8C16A;
+    --cream: #FDF6EC;
+    --dark: #1A0A0E;
+    --text: #3B1F27;
+    --muted: #8B6B73;
+    --border: #E2C9A0;
+    --white: #FFFFFF;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+ 
+  /* ── NAV ── */
+  nav {
+    background: var(--dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 62px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links > li { position: relative; }
+  .nav-links > li > a, .nav-links > li > span {
+    color: #D4B896;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links > li > a:hover, .nav-links > li > span:hover { color: var(--gold); }
+  .nav-links > li > a.active { color: var(--gold); }
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #2A0E18;
+    min-width: 230px;
+    display: none;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    z-index: 999;
+  }
+  .dropdown a {
+    display: block;
+    color: #D4B896;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 11px 18px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid rgba(201,150,46,0.15);
+  }
+  .dropdown a:hover { background: rgba(201,150,46,0.12); color: var(--gold); }
+  .nav-links > li:hover .dropdown { display: block; }
+  .has-arrow::after { content: ' ▾'; font-size: 0.65rem; }
+ 
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s; }
+ 
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(123,28,42,0.55) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,150,46,0.25) 0%, transparent 50%),
+      linear-gradient(135deg, #1A0A0E 0%, #2D0F1A 50%, #1A0A0E 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .hero-img {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 55%;
+    object-fit: cover;
+    opacity: 0.35;
+    mask-image: linear-gradient(to left, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 24px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    margin-bottom: 24px;
+    border-radius: 2px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: #C8A97A;
+    margin-bottom: 36px;
+    font-weight: 300;
+    letter-spacing: 2px;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,150,46,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 13px 36px;
+    border: 1px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+ 
+  /* ── SECTIONS ── */
+  .page { display: none; }
+  .page.active { display: block; }
+ 
+  /* ── ABOUT ── */
+  .section { padding: 80px 24px; }
+  .section-inner { max-width: 1100px; margin: auto; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--dark);
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+  .section-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 720px;
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--maroon), var(--gold));
+    margin-bottom: 28px;
+  }
+ 
+  /* ── WHY CHOOSE US CARDS ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--maroon), var(--gold));
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(123,28,42,0.12); }
+  .feature-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--border);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--maroon);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .feature-card p {
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+ 
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(123,28,42,0.15); }
+  .product-img-wrap { position: relative; overflow: hidden; padding-top: 120%; }
+  .product-img-wrap img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+  .product-info { padding: 16px 18px 20px; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .product-price {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--maroon);
+  }
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--maroon);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+  }
+ 
+  /* ── BANNER ── */
+  .banner {
+    background: linear-gradient(135deg, var(--maroon) 0%, #4A0D18 100%);
+    padding: 64px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(201,150,46,0.05) 0, rgba(201,150,46,0.05) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    color: var(--white);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .banner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: #C8A97A;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .banner .btn-primary { position: relative; }
+ 
+  /* ── INFO PAGES ── */
+  .info-page { padding: 64px 24px; max-width: 860px; margin: auto; }
+  .info-page h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--maroon);
+    margin-bottom: 20px;
+  }
+  .info-page .divider { margin-bottom: 32px; }
+  .info-page h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--dark);
+    margin: 32px 0 12px;
+  }
+  .info-page p, .info-page li {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .info-page ul, .info-page ol { padding-left: 20px; }
+  .info-page li { margin-bottom: 8px; }
+  .policy-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--maroon);
+    padding: 24px 28px;
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+  .info-step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: var(--maroon);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  .step-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+ 
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .contact-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--maroon);
+    margin-bottom: 10px;
+  }
+  .contact-card p, .contact-card a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: block;
+    line-height: 1.65;
+  }
+  .contact-card a:hover { color: var(--maroon); }
+ 
+  /* ── SAREE DETAIL HERO ── */
+  .collection-hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D0F1A 100%);
+    padding: 80px 24px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .collection-hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .collection-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--white);
+  }
+  .collection-hero p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #C8A97A;
+    margin-top: 12px;
+    letter-spacing: 2px;
+  }
+ 
+  /* ── WASH CARE ── */
+  .wash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .wash-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .wash-icon { font-size: 2rem; margin-bottom: 10px; }
+  .wash-item h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--maroon);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+  .wash-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: #8B6060;
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+  footer strong { color: var(--gold); }
+  .footer-links { margin-top: 10px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .footer-links a { color: #8B6060; text-decoration: none; font-size: 0.75rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+ 
+  /* ── INSTAGRAM LINK ── */
+  .insta-bar {
+    background: linear-gradient(to right, #833AB4, #FD1D1D, #FCB045);
+    color: white;
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .insta-bar a { color: white; text-decoration: none; }
+  .insta-bar a:hover { text-decoration: underline; }
+ 
+  /* ── COMING SOON ── */
+  .coming-soon {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 64px 24px;
+  }
+  .coming-soon h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--maroon);
+    margin-bottom: 16px;
+  }
+  .coming-soon p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    margin-bottom: 32px;
+    border-radius: 2px;
+  }
+ 
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    animation: fadeUp 0.6s ease both;
+  }
+ 
+  /* ── SCROLL BAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--maroon); }
+ 
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: var(--dark); padding: 12px 0; gap: 0; }
+    .nav-links.open { display: flex; }
+    .nav-links > li { width: 100%; }
+    .nav-links > li > a, .nav-links > li > span { padding: 12px 20px; font-size: 0.8rem; }
+    .dropdown { position: static; display: none !important; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; }
+    .nav-links > li:hover .dropdown, .nav-links > li.open .dropdown { display: block !important; }
+    .hamburger { display: flex; }
+    nav { position: relative; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- INSTAGRAM BAR -->
+<div class="insta-bar">
+  📸 Follow us on Instagram: <a href="https://www.instagram.com/saravanatextiles_2024?igsh=OTJjaG43bDFoa3lp" target="_blank">@saravanatextiles_2024</a>
+</div>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="showPage('home')">saravanatextiles.com</a>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+      <li>
+        <span class="has-arrow">Women Collection</span>
+        <div class="dropdown">
+          <a onclick="showPage('saree-collection')">Classic Saree Collection</a>
+          <a onclick="showPage('key-features')">Key Product Features</a>
+          <a onclick="showPage('wash-care')">Wash Care Instruction</a>
+        </div>
+      </li>
+      <li><a onclick="showPage('payment')">Payment Policies</a></li>
+      <li><a onclick="showPage('how-to-order')">How to Order</a></li>
+      <li><a onclick="showPage('shipping')">Shipping Charges</a></li>
+      <li><a onclick="showPage('men-collection')">Men Collection</a></li>
+      <li><a onclick="showPage('contact')">Get In Touch</a></li>
+      <li><a onclick="showPage('return-refund')">Return &amp; Refund</a></li>
+    </ul>
+  </div>
+</nav>
+ 
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <img class="hero-img" src="https://lh3.googleusercontent.com/sitesv/AA5AbUCjCNUudTSKUTv5rc_Q_Zq7qZANb5UdNjMJWDFfoo-VfZ9tX1U4bc3-SH0lRUdOZRTQAuCJY3NMuo99hudCYdZx2Ie4hU3Mmhv17R14VQkDEaqMBgO1-5cAbskT9QMBOaCkWO79jIowh0CdvXr_mWoL7rbbPzHuFWNluS9UawW-lsgn_x44qB4oSpyKOfXiLIbun4v3rpmjgWHnDxtHIhxha-Dmw-_gSTxkO4Y=w1280" alt="Saravana Textiles">
+    <div class="hero-content">
+      <div class="hero-badge">Est. 1975 · Tamil Nadu</div>
+      <h1>Saravana<br><em>Textiles</em></h1>
+      <p class="hero-sub">50 Years of Excellence in Fashion &amp; Fabrics</p>
+      <div class="hero-btns">
+        <a class="btn-primary" onclick="showPage('saree-collection')">Shop Now</a>
+        <a class="btn-outline" onclick="showPage('contact')">Contact Us</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- IMAGES STRIP -->
+  <section style="background:#1A0A0E; padding: 0; display:flex; gap:0; overflow:hidden;">
+    <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBEUh1rVJE-dZavTormW4jpGJMYNPYJ01KRsq0TdFmmiT2wtLSeyOXq2Fq94CBvjjIqoPQySC7CPIEyilPD3P2Dvz8ux65sdk4p0keHZqZ-lGx9sM15mOrtuXZtCLn66X2jzIFpM4H3QSqlT9ghvQqbxMt7VTJV85IPP6S-1jJV6AcyC-T6UKRkxuWzmBRWMsV7kpzDUUeKdJWtARXbxDABzEP4kvdDDN28w-A=w1280" style="width:33.3%; height:260px; object-fit:cover; display:block; opacity:0.9;" alt="Saree">
+    <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUDRmFztNxSPz5af1ITPDBztylOEA6R9xn4Q08aBtGxcB1GmYfaeY3ILlQvegu8w0hvnLyStdkpWOu-JfeYl-z07LgVywZWBzGMCAk5ilQ_SsuMst36tN637x4cc51XTKUFxiWQTRrQd8K_0K7bNPT37UgphiZrdZYxUGH-8QWrTq2xj3rYmNsVEzWc=w1280" style="width:33.3%; height:260px; object-fit:cover; display:block; opacity:0.9;" alt="Saree">
+    <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBshZcEtaCGXz1BIHlAnglLl422XvlHmH4KITYIUZczy2KIsKWKdqYT-faFKtWHEt5zbyouGZhNNk6dURHzham1z4PLgEiY9DyL2D3TbBcCHqCpzC_eHA2QMF56HZk40RH4j8aRgv6tagPMNSJ4tjj4dUEcs-w2PeIuXYgTGuyHqNOIPmm4NH2F20w85QjWS7FlbZldf24epqwVPffWiaa0T9giiD2QUphs=w1280" style="width:33.4%; height:260px; object-fit:cover; display:block; opacity:0.9;" alt="Saree">
+  </section>
+ 
+  <!-- ABOUT -->
+  <section class="section" style="background: var(--cream);">
+    <div class="section-inner">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Saravana Textiles<br>50 Years of Excellence in Fashion and Fabrics</h2>
+      <div class="divider"></div>
+      <p class="section-text">Founded in 1975, Saravana Textiles has been serving families for over five decades with quality fabrics, stylish clothing, and trusted service. What began as a small textile shop has now grown into a modern clothing destination offering a wide range of collections for men, women, and kids across India.</p>
+      <br>
+      <p class="section-text">At Saravana Textiles, we believe that fashion is more than style — it's about comfort, quality, and tradition. Every product we sell reflects our longstanding promise of excellence and value.</p>
+    </div>
+  </section>
+ 
+  <!-- WHY CHOOSE US -->
+  <section class="section" style="background: var(--white);">
+    <div class="section-inner">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">With over 50 years of trust and tradition,<br>Saravana Textiles is one of Tamil Nadu's most loved brands.</h2>
+      <div class="divider"></div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>50 Years of Experience</h3>
+          <p>Serving customers with pride for more than five decades — trusted by generations for quality fabrics and genuine prices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02</div>
+          <h3>Wide Range of Collections</h3>
+          <p>From elegant sarees to stylish men's and kids' wear, we offer products for every occasion — festive, formal, or casual.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>Affordable Prices</h3>
+          <p>We believe fashion should be for everyone. Enjoy premium quality at pocket-friendly prices with no hidden costs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">04</div>
+          <h3>100% Quality Assurance</h3>
+          <p>Every product is carefully checked before dispatch. We ensure the best fabric quality and perfect finishing in every piece.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">05</div>
+          <h3>Fast &amp; Safe Delivery</h3>
+          <p>Get your favorite outfits delivered to your doorstep with secure packaging and ₹100 per order shipping anywhere in Tamil Nadu.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">06</div>
+          <h3>Easy Online Support</h3>
+          <p>Message us anytime on WhatsApp or Email for quick help. No calls — only messages for your convenience.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">07</div>
+          <h3>Safe Return &amp; Refund Policy</h3>
+          <p>If any issue occurs, our video proof return policy ensures transparency and fair refund processing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">08</div>
+          <h3>Customer Satisfaction First</h3>
+          <p>Your happiness is our success. We're committed to providing the best shopping experience — online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CTA BANNER -->
+  <div class="banner">
+    <h2>Ready to Find Your Perfect Saree?</h2>
+    <p>Explore our Classic Saree Collection — handpicked, handwoven, and delivered to your door.</p>
+    <a class="btn-primary" onclick="showPage('saree-collection')">View Collection</a>
+  </div>
+ 
+</div><!-- /home page -->
+ 
+ 
+<!-- ══════════════════════════════════════
+     SAREE COLLECTION PAGE
+══════════════════════════════════════ -->
+<div id="page-saree-collection" class="page">
+  <div class="collection-hero">
+    <div class="section-label" style="color:var(--gold-light)">Women Collection</div>
+    <h1>Classic Saree Collection</h1>
+    <p>Handloom Heaven — Elegance Woven in Every Thread</p>
+  </div>
+ 
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-label">Featured Products</div>
+      <h2 class="section-title">Our Sarees</h2>
+      <div class="divider"></div>
+ 
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUASDHJqcw0wgCL3LVTaTrQgDz8_tAtfK0BjUnZYul3y9NjPKNvdMHcBWAtM-iN_AenhjbeFTiqgkXMS2q6d1D62DuL6RerKMhn2NStrpu4wAgib8pbzS44-2qAtJ0cmPta4LIJHSI_4ytqBE65aYgi4nVgTjNIELhynXYww8WCCfAiP8Pc4bnGsXOgyCg0BPDu9YdhfxbPHfuobNc5OaudUy1gTS4Rm0N1Eyn8=w1280" alt="Chettinad Cotton Saree">
+            <div class="product-badge">New</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Chettinad Cotton Saree</div>
+            <div class="product-price">₹999</div>
+          </div>
+        </div>
+ 
+        <!-- Products 2-16: Arani silk sarees -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAonNGeB-vkF46K82qc1LvMyrUbKTuRzMloqwaTe69dniZale190Ba5AlvO89fLHjdWsMinNoV0brhNsHhGXKtYFn6uGBgejzXxLo1KUigHBnv_uBC1GGx6LOmJQFP0KXdPTxiIIxuUAslcu35ikVY7EwVu7pijH491207wy3NAcOdPHx-JJr2H__mUWNdCOee0Fd-xN-kkecRAOdzPC6E5Y2w002J5S_YDTSw=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCZrQ4ZZ8IfS0ShFRQkqbaJ7CQE0NwejD7JfIfXxRPcGVo82B7jGHe9B_4aORTGTNHN14oK3YgUGRqpcJ42kGPrNHAGDFD1x62qUsdjBPBo9Tc3PocV58Qtu9W7XTbQncHTLhyoZZhv_9r2TpGh4KcuaUL7Vk91hNBT0OaJkg33CagRXySRm7rxwFcv-UIJ9pa_C1NzmMcDmFBDEL-BpPBzqdvD3kWb2pts=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹899</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUB6KsnpQiGChvHHgFYFtX0DDaNpXWOLjfA7p-uj5UoPgzODAU0KuCEGXuWqkCL4_QzYiQcwILRyyqbl8sYTlyHodu7ThwA4e1H5S-YSO48qWKYHSWDfMyBpxh3U3qYZEsUyX5tpvAx7Bi4GKZWgNd8l4-DdSzo4RRi9Ov3246p7-rkaA_2GoXsCfbhMxFVGvhveOK6WhGuMq_VAO3Oy9r_AklPAtImVP336-Zc=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCYIAKxmYRBwAr3SyET2JbO7s8DWrHvrlLhPVtk049M4WEFYBHHS4s9dlug__s-SQb7jZTUe5YV9M_V7EO_Sfs7bmMXAMepCpHO7sPpiPfgcPo6Gzb5UM96rQ5YTMi5Ywy2qYjcV_cQYnQfgRjhi54N0NwlAVysSlVG3NF1USaNiIErLXxVjwgONy5Eg07a8hjrcea6KIxgBGhW-a31T59WsKUs6hTI-fDK=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCvyR9kETV6raeb2SNpdid9oDbvZ0iBldEF41Qf-jCeBc6SKdg9my2v8ImQk762BuXfY6nFPePuedFM6-ibOkhwyCQfgRm81-A0pCD5xts3mF3pnNIQwOYAp3g7ogfXXruAvsk7PL8OtwDLzQyVyLL3uCq_ezTPLMpI1Ci0QZCCtBau0ZJw0iVv-oyU1n9C2QxX9CQAgUAo1o8UikCF8QFG-R6CWK-E_1JIOZE=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹900</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBLqeGPa1cRwtjq4ToKA7VaxQAv2wL5FYh8xQZXEkw9P063KTc9_5VMFqMjt5Spi3lroY0ExUpIRsgf9qqplnEzGtTygAqt6ZiJfjSW6jrUdLtEo_mlK64zWC4vyqVA6M7G8FKtjgejDhsRmw47ukZSPmp4YjX3zBThsCwKzF-x9tOorM-ZnuWcw5UgY7IMZIe8d8aWyP-5bwFaArcEKiY7t1cuzb79ohW2=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹900</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUB_hyUTl4S81ZsU9zOPNU3KtynBSowc4_gpV9xa_IqvTO5lFG9hlilCMbDbVz8IFUTcd_z-siRgO8FYaJZtPdxR57YIl7VNBaioHTUv41P2sUVvPxS03YmXkECDYlsPAkJsgjABV-MmYid_7Wtw85x-CGUlXxWHbDUbZj2DaBWxyG2X4fleNjsgrHHNgzg3ZwRzDEdwW_ht2caEwu1jERUTXSbmG-Wq9rHQf9Q=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹800</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBSsJ1wJn6zPlBrSwsCBy68DJnhI3_H2Q8eOsViKqYsJ4Z1lkJRloilo0ARR1-2Uq-YMr8CZKW4wpwOP3OaFH1skdqkzl0zoiEj0hFl_y7qgzayMp18x_j41arTEDgZSHkcN4kjEiLsSuoLJB1CEa9AZrOXhFolfRt7GPHjV4bkGIi7Z1kXS2DKsayxWhluV4Y748m6r4nnZLu_IdsLr93j4RikniJdIofIK5E=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹899</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUB6O2-eekpCHfLYYsht05lS2elt3nn6cT-l-VpaBRPbGNMlpTCFGuAG1nfkxrhb0dWj4MLhoxku1xFPXaIPwa5LUYQ8fgf4MwMCUbMo6AMLg4Fk_f1Ikjs91e4D0QOaW0IjIxaDk5QZNHXt0melCnLOjkXPWa9s9botcgGkHftU1xrsxcvJT3tNHiFhlN6hnY5X_hYcBDAGAPWuA7jVPBnTWqZBquViF9oZ4_M=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹789</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCCNikuHh8wk6AcVIffyp-V3l9fIgj1p5cXKl5bOfBIx40qZTWI6fsbOaqNBoZbJUhrlc9LR8S7kRYX8yrcdZkm2I0yoNrqgQUjFcTt6xetd-hGuVAl6q3zy3nf4wpErXb5D04VKwjZAglMhEo0Qnsywdd8eODWS7ntAU6DvELTJeCxqulmXg6j_L0WcCmWeYYWKCBZJ5Y0o3FtYAd3pR1WFJAwQIVlWu9kw0k=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹789</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCdL3gqT196C6lrgdYMaS8gRS7-TzwNqv4uFDT2U0Z6PqeS-9LKvXWsOKSGufVSPXwvnG-vs8Sjk2ixiar0AIAFz89xWtrWEQk_WWucRFq3Fl2vWQn5JPwOKespzI3Q63YAH_LHSAaBS-kowciLE56paRosQ3xs6RSMlDv81XWDgyg50mR2Yyqs19SB8Unr5yScXTJTXo26p7TEnnEQeJx6nlcsOoLYzStlIgY=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBLj_3E-0zqZ7a07r12-GdUWLJqqSaJXWNoCWj5HeQmElVg4eSD0Tq-u6dARqVWdZFfVZiVr9zrW01n5SEhxhFZs1n_o5OrS9m07flhXPvWPrOBd4KK-EeeEqPqeuKbfV4gOAdDNFjtCszfaSk_4ImJrUL7LFGwYzHYkSzeM2rdywr2BnfIjzyQ76MO-VGhIaNFOw5iV-hVkC8qYn27DWBNXlp9b42qa-p0ZME=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAbiiTu9WKWHKOfSHffCA2esLhGp97ApaZUdn0tMBdGVrVCOtaPF1n51_OdpL6HPYthj2tDjjnur2aT1pciygmEe0JVBiGGHbP-JW221K9hW4ApUnQI2wOtHriV9x6hwFDuIytXX4OMMjPnHkwZlvEYfHmbiQZosJsIdC3PUD96SrYQ9egE3sPAV8B1BtIaSdKvKMxs_-rapki8iG_bo6I8bzD89gNikaDT=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUArCF2yI6og2hcCMXMpIEt_fUtfVN2z4NckMzarwhcU1D2pDQGn_YX7tu2qU48PKCOhHdD4sqiZ7RtYxpxDtWO4kZ8hjtjDT5V7XpCLenyvFwOUOTCF_ciY6tlHZXkkzR16mNmsRpbiPR3YDWEWx7SCOYZUxWB6BFopkIRsyCeVxSAxYuTVpZcRrQzHSpbulZajhzurCfVMkC5StgZDElhy22OqTXcoq5B6O8U=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBzdgD9GY20tUxgvUNK_mw0ziJ4kQg5wBb_03ran4-uY3YqrQWmQYe53mHmo_VZXN4i-4TLzg5URK9WH2xF8Egpnfg-Nuz2wi69xncritZfZgMC1TFalSD3v5AIvsH9jhcjXYhjaISXwA0ObMiwIMIBRb97IovzVCteEsKOJxeIUchYB9Cur1v0CW-y-NM1RWBpL4IltK6KKxFKKXLssc9A8WiHffrISrAOxNE=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+ 
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://lh3.googleusercontent.com/sitesv/AA5AbUD-rhCafcSer6jmS6JaNYRvz4Uv_iJvC63-Yqsemb48tiEYChmCQsMGgp7gGUxaPxX1R0eGJaPTKjzFd6RNg-Lq3cPXcmrMYCkSVaRDF-8qe_3_iRp1P7gEKRf-RNFVeJU1aoPddL8eSda4JSBdnF-Vpwqvk3tyVZuMq_SXqIJKJevtWLjEdumGu8CvHeiiX846KLtwPRNkT3tTtmYQLh2W72Q6VrelcQCp3t4=w1280" alt="Arani Silk Saree">
+          </div>
+          <div class="product-info">
+            <div class="product-name">Arani Silk Saree</div>
+            <div class="product-price">₹799</div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Handloom Heaven section -->
+      <div style="margin-top:64px; padding:48px 40px; background:var(--white); border:1px solid var(--border);">
+        <h2 style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--maroon); margin-bottom:16px;">Handloom Heaven</h2>
+        <div class="divider"></div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.8; color:var(--text); max-width:800px;">
+          A saree is one of the most elegant traditional outfits in India, symbolizing grace and cultural heritage. Choosing the right saree requires attention to several factors such as occasion, fabric, color, design, and draping style. Sarees are available in different fabrics like cotton, silk, chiffon, georgette, and linen, each offering a unique look and comfort level. Cotton sarees are suitable for daily and office wear because they are light and breathable, whereas silk sarees are ideal for weddings and festive occasions due to their rich and royal appearance.
+        </p>
+      </div>
+    </div>
+  </section>
+ 
+  <div class="banner">
+    <h2>Love What You See?</h2>
+    <p>Place your order easily through WhatsApp or Email.</p>
+    <a class="btn-primary" onclick="showPage('how-to-order')">How to Order</a>
+  </div>
+</div>
+ 
+ 
+<!-- KEY PRODUCT FEATURES -->
+<div id="page-key-features" class="page">
+  <div class="collection-hero">
+    <div class="section-label" style="color:var(--gold-light)">Women Collection</div>
+    <h1>Key Product Features</h1>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+    <div class="policy-box">
+      <table style="width:100%; border-collapse:collapse;">
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); width:45%; font-size:0.9rem;">Type</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">Chettinad</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:rgba(201,150,46,0.04);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Make</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">Handloom Woven</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Fabric</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">100% Cotton</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:rgba(201,150,46,0.04);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Thread Count</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">60/60 Soft Cotton</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Saree Length</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">5.40 meters</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:rgba(201,150,46,0.04);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Running Blouse</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">No</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Style</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">All Over Butta</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:rgba(201,150,46,0.04);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Gentle Luster</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">Yes</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Pallu Work</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">Normal Stripes with Butta</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:rgba(201,150,46,0.04);">
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Design</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">Suits all age group and skin tone</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px; font-weight:700; color:var(--maroon); font-size:0.9rem;">Look</td>
+            <td style="padding:12px 16px; font-size:0.9rem;">Traditional</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- WASH CARE -->
+<div id="page-wash-care" class="page">
+  <div class="collection-hero">
+    <div class="section-label" style="color:var(--gold-light)">Women Collection</div>
+    <h1>Wash Care Instruction</h1>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+    <p>To maintain the beauty and longevity of your saree, please follow these care instructions carefully.</p>
+    <div class="wash-grid">
+      <div class="wash-item">
+        <div class="wash-icon">🧺</div>
+        <h4>Hand Wash Only</h4>
+        <p>Gently hand wash in cold water. Avoid machine washing as it can damage the delicate weave.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">🌡️</div>
+        <h4>Cold Water</h4>
+        <p>Use cold or lukewarm water. Hot water may cause colour bleeding or fabric shrinkage.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">🧼</div>
+        <h4>Mild Detergent</h4>
+        <p>Use mild, colour-safe detergent. Avoid harsh chemicals or bleach that can damage natural fibres.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">👗</div>
+        <h4>Separate Colours</h4>
+        <p>Wash dark and light coloured sarees separately to prevent colour transfer.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">🌬️</div>
+        <h4>Dry in Shade</h4>
+        <p>Dry in shade, not in direct sunlight. Direct sun can fade the colour and weaken the fabric.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">🔥</div>
+        <h4>Iron on Low Heat</h4>
+        <p>Iron on the reverse side using low to medium heat. Use a pressing cloth for delicate work.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">📦</div>
+        <h4>Store Properly</h4>
+        <p>Store in a cool, dry place. Fold neatly and keep in a muslin cloth to prevent dust accumulation.</p>
+      </div>
+      <div class="wash-item">
+        <div class="wash-icon">🚫</div>
+        <h4>No Wringing</h4>
+        <p>Never wring or twist the saree after washing. Gently squeeze and hang to drip dry.</p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- PAYMENT -->
+<div id="page-payment" class="page">
+  <div class="collection-hero">
+    <h1>Payment Policies</h1>
+    <p>Safe, simple, and secure online payment</p>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+    <div class="policy-box">
+      <p style="font-size:1rem; font-weight:600; color:var(--dark); margin-bottom:8px;">Saravana Textiles accepts <strong>Online Payments Only</strong> for all orders.</p>
+      <p>We do <strong>not</strong> offer Cash on Delivery (COD).</p>
+    </div>
+    <h3>Accepted Payment Methods</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-top:20px;">
+      <div class="policy-box" style="text-align:center;">
+        <div style="font-size:2rem; margin-bottom:8px;">📱</div>
+        <h4 style="font-family:'Playfair Display',serif; color:var(--maroon); margin-bottom:8px;">UPI Payments</h4>
+        <p style="font-size:0.87rem; color:var(--muted);">Google Pay, PhonePe, Paytm, BHIM, and more</p>
+      </div>
+      <div class="policy-box" style="text-align:center;">
+        <div style="font-size:2rem; margin-bottom:8px;">💳</div>
+        <h4 style="font-family:'Playfair Display',serif; color:var(--maroon); margin-bottom:8px;">Debit / Credit Cards</h4>
+        <p style="font-size:0.87rem; color:var(--muted);">Visa, MasterCard, RuPay accepted</p>
+      </div>
+      <div class="policy-box" style="text-align:center;">
+        <div style="font-size:2rem; margin-bottom:8px;">🏦</div>
+        <h4 style="font-family:'Playfair Display',serif; color:var(--maroon); margin-bottom:8px;">Net Banking</h4>
+        <p style="font-size:0.87rem; color:var(--muted);">All major Indian banks supported</p>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding:20px 24px; background:#FFF8F0; border:1px solid var(--gold); border-radius:2px;">
+      <p style="font-size:0.9rem; color:var(--text);"><strong>Google Pay UPI ID:</strong> 7094240178</p>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- HOW TO ORDER -->
+<div id="page-how-to-order" class="page">
+  <div class="collection-hero">
+    <h1>How to Order</h1>
+    <p>Simple steps to place your order safely</p>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+ 
+    <div class="info-step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Select Your Product</h4>
+        <p>Browse your favourite sarees on our website or catalog. Upcoming launched products include Men's &amp; Kids' collections etc.</p>
+      </div>
+    </div>
+ 
+    <div class="info-step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Send Product Details</h4>
+        <p>Message us on WhatsApp with the product name or photo, along with:</p>
+        <ul style="margin-top:8px;">
+          <li>Quantity</li>
+          <li>Colour preference</li>
+          <li>Full Delivery Address</li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="info-step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Make Online Payment</h4>
+        <p>Pay securely using UPI (Google Pay, PhonePe, Paytm, etc.), Debit / Credit Card, or Net Banking.<br><em style="color:var(--maroon);">No Cash on Delivery available.</em></p>
+      </div>
+    </div>
+ 
+    <div class="info-step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Take Screenshot of Payment</h4>
+        <p>After completing your payment, take a clear screenshot showing the Transaction ID / Reference number, Amount paid, and Date &amp; time.</p>
+      </div>
+    </div>
+ 
+    <div class="info-step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Send Screenshot in Message</h4>
+        <p>Send the payment screenshot to our WhatsApp or Email for confirmation.</p>
+      </div>
+    </div>
+ 
+    <div class="policy-box" style="margin-top:32px;">
+      <p style="font-size:0.95rem; font-weight:700; color:var(--maroon); margin-bottom:12px;">📵 Message Only — No Calls</p>
+      <p>WhatsApp / SMS: <strong>+91 8489527420</strong>, <strong>9655664240</strong>, <strong>7094240178</strong></p>
+      <p>Email: <strong>smpsaravanan26@gmail.com</strong></p>
+      <p>Google Pay: <strong>7094240178</strong></p>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- SHIPPING -->
+<div id="page-shipping" class="page">
+  <div class="collection-hero">
+    <h1>Shipping Charges</h1>
+    <p>Fast &amp; safe delivery across Tamil Nadu</p>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; margin-bottom:32px;">
+      <div class="policy-box" style="text-align:center;">
+        <div style="font-size:2.5rem; font-family:'Playfair Display',serif; color:var(--maroon); font-weight:700;">₹100</div>
+        <p style="margin-top:8px; font-size:0.9rem; color:var(--muted);">Per order, all over Tamil Nadu</p>
+      </div>
+      <div class="policy-box" style="text-align:center;">
+        <div style="font-size:2.5rem; font-family:'Playfair Display',serif; color:var(--gold); font-weight:700;">FREE</div>
+        <p style="margin-top:8px; font-size:0.9rem; color:var(--muted);">Shipping on orders above ₹10,000</p>
+      </div>
+    </div>
+    <h3>Delivery Timeline</h3>
+    <div class="policy-box">
+      <p>🗓️ Orders are dispatched within <strong>2–3 business days</strong> after payment confirmation.</p>
+      <p style="margin-top:10px;">🚚 Estimated delivery time: <strong>5–7 working days</strong> (may vary by location).</p>
+    </div>
+    <p style="margin-top:20px; font-size:0.87rem; color:var(--muted);">* Shipping charges of ₹100 are non-refundable.</p>
+  </div>
+</div>
+ 
+ 
+<!-- MEN COLLECTION -->
+<div id="page-men-collection" class="page">
+  <div class="coming-soon">
+    <div class="tag">Coming Soon 2026</div>
+    <h1>Men's Collection</h1>
+    <p>We're working on something great. Stay tuned for our exclusive men's collection launching in 2026.</p>
+    <a class="btn-primary" onclick="showPage('contact')">Get Notified</a>
+  </div>
+</div>
+ 
+ 
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="collection-hero">
+    <h1>Get In Touch</h1>
+    <p>We're here to help — Monday to Sunday, 10:00 AM – 7:00 PM</p>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+    <p>We're always here to help you with your orders, payments, or delivery questions. Please reach out to us using the contact details below.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <h3>Email Support</h3>
+        <p>For order, payment, or return-related queries:</p>
+        <a href="mailto:smpsaravanan26@gmail.com">smpsaravanan26@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h3>WhatsApp / SMS</h3>
+        <p>Message only — no calls please</p>
+        <a href="https://wa.me/918489527420">+91 8489527420</a>
+        <a href="https://wa.me/919655664240">+91 9655664240</a>
+        <a href="https://wa.me/917094240178">+91 7094240178</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📷</div>
+        <h3>Instagram</h3>
+        <p>Follow us for new arrivals and offers:</p>
+        <a href="https://www.instagram.com/saravanatextiles_2024?igsh=OTJjaG43bDFoa3lp" target="_blank">@saravanatextiles_2024</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🕐</div>
+        <h3>Working Hours</h3>
+        <p>Monday to Sunday<br>10:00 AM – 7:00 PM</p>
+      </div>
+    </div>
+ 
+    <div style="margin-top:40px; text-align:center; padding:40px 32px; background:var(--white); border:1px solid var(--border);">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--maroon); margin-bottom:12px;">Share Your Feedback</h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:20px;">We'd love to hear your thoughts. Fill out our customer feedback form.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFSu1TdI3qhq8oNtRXXDlHNiunimhVNo_JiQ37E86Y5vLJgw/viewform?usp=publish-editor" target="_blank" class="btn-primary">Open Feedback Form</a>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- RETURN & REFUND -->
+<div id="page-return-refund" class="page">
+  <div class="collection-hero">
+    <h1>Return &amp; Refund</h1>
+    <p>Transparent, fair, and customer-first policy</p>
+  </div>
+  <div class="info-page">
+    <div class="divider"></div>
+    <p>At Saravana Textiles, we value customer satisfaction and ensure that every product is checked carefully before dispatch. However, if you receive a damaged, defective, or incorrect item, you can request a return or refund under the following conditions:</p>
+ 
+    <h3>Return Eligibility</h3>
+    <div class="policy-box">
+      <ol>
+        <li>Returns are accepted only for damaged or wrong products.</li>
+        <li>You must send a clear unboxing video recorded from start to end without cuts or edits as proof.</li>
+        <li>The product must be unused, unwashed, and in its original packaging.</li>
+        <li>The return request must be raised within <strong>7 days</strong> of delivery.</li>
+      </ol>
+    </div>
+ 
+    <h3>Refund Process</h3>
+    <div class="policy-box">
+      <ol>
+        <li>Once the returned item is received and verified, your refund will be initiated.</li>
+        <li>Refunds are processed to the original payment method only (UPI, card, or bank).</li>
+        <li>It may take <strong>5–7 business days</strong> for the refund to reflect in your account.</li>
+        <li>Shipping charges (₹100) are non-refundable.</li>
+      </ol>
+    </div>
+ 
+    <h3>Important Note</h3>
+    <div style="padding:20px 24px; background:#FFF3F4; border:1px solid #F0B8C0; border-radius:2px;">
+      <ul>
+        <li>Unboxing video is <strong>mandatory</strong> to approve any return or refund.</li>
+        <li>Without video proof, no refund or replacement will be accepted.</li>
+        <li>If the product is returned without approval, it will not be eligible for refund.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- FOOTER -->
+<footer>
+  <div>©2026 by <strong>Saravana Textiles</strong>. All rights reserved.</div>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('saree-collection')">Collection</a>
+    <a onclick="showPage('payment')">Payment</a>
+    <a onclick="showPage('shipping')">Shipping</a>
+    <a onclick="showPage('return-refund')">Returns</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+</footer>
+ 
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + id);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // update active nav
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    // close mobile menu
+    document.getElementById('navLinks').classList.remove('open');
+  }
+ 
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
